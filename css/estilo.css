@@ -1,0 +1,341 @@
+/* ===== RESET Y VARIABLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --crema: #F9F6F0;
+    --terracota: #8C6239;
+    --oliva: #6B705C;
+    --texto-oscuro: #3D3D3D;
+    --gris-claro: #EAE6DF;
+    --blanco: #FFFFFF;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--crema);
+    color: var(--texto-oscuro);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    color: var(--terracota);
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.subtitulo {
+    font-size: 1.2rem;
+    color: var(--oliva);
+    font-weight: 300;
+    margin-bottom: 2rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== HEADER ===== */
+header {
+    background-color: var(--blanco);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--terracota);
+    letter-spacing: -0.5px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--texto-oscuro);
+    font-weight: 400;
+    font-size: 1rem;
+    transition: color 0.3s;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--terracota);
+    transition: width 0.3s;
+}
+
+nav a:hover {
+    color: var(--terracota);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ===== SECCIÓN HERO ===== */
+.hero {
+    background: linear-gradient(135deg, var(--crema) 0%, var(--gris-claro) 100%);
+    padding: 100px 0;
+    text-align: center;
+    border-bottom: 3px solid var(--terracota);
+}
+
+.hero h2 {
+    font-size: 3.2rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: var(--oliva);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--terracota);
+    color: var(--blanco);
+    padding: 12px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    border: 2px solid var(--terracota);
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--terracota);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(140, 98, 57, 0.3);
+}
+
+/* ===== SECCIONES GENERALES ===== */
+.seccion {
+    padding: 70px 0;
+}
+
+.fondo-claro {
+    background-color: var(--gris-claro);
+}
+
+.seccion h2 {
+    text-align: center;
+}
+
+.seccion .subtitulo {
+    text-align: center;
+}
+
+/* ===== GALERÍA ===== */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.galeria-item {
+    background-color: var(--blanco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+    padding-bottom: 15px;
+}
+
+.galeria-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 3px solid var(--terracota);
+}
+
+.galeria-item p {
+    padding: 15px 10px 5px;
+    font-weight: 400;
+    color: var(--terracota);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+}
+
+/* Para la sección labor, imágenes más grandes */
+.labor .galeria-item img {
+    height: 320px;
+}
+
+/* ===== CURRÍCULUM ===== */
+.cv-contenido {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    background-color: var(--blanco);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.cv-texto {
+    flex: 2;
+    min-width: 300px;
+}
+
+.cv-texto h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    color: var(--terracota);
+    border-bottom: 2px solid var(--gris-claro);
+    padding-bottom: 8px;
+}
+
+.cv-texto ul {
+    list-style: none;
+    padding-left: 5px;
+}
+
+.cv-texto ul li {
+    margin-bottom: 12px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.cv-texto ul li::before {
+    content: '🍞';
+    position: absolute;
+    left: -5px;
+    top: 0;
+    font-size: 1rem;
+}
+
+.cv-texto strong {
+    color: var(--terracota);
+    font-weight: 600;
+}
+
+.cv-foto {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+}
+
+.cv-foto img {
+    width: 100%;
+    max-width: 280px;
+    border-radius: 50%;
+    border: 6px solid var(--crema);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    object-fit: cover;
+    aspect-ratio: 1/1;
+}
+
+/* ===== CONTACTO ===== */
+.contacto-info {
+    background-color: var(--blanco);
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.contacto-info p {
+    font-size: 1.2rem;
+    margin: 15px 0;
+}
+
+.contacto-info a {
+    color: var(--terracota);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.contacto-info a:hover {
+    color: var(--oliva);
+    text-decoration: underline;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: var(--terracota);
+    color: var(--crema);
+    text-align: center;
+    padding: 25px 0;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .header-flex {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+    
+    .cv-contenido {
+        padding: 25px;
+    }
+    
+    .galeria {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+    }
+    
+    .labor .galeria-item img {
+        height: 220px;
+    }
+}
